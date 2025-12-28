@@ -199,6 +199,16 @@
 
 .loading-msg { text-align: center; padding: 3rem; color: #6b7280; font-size: 1.2rem; }
 .error-msg { background: #fef2f2; color: #b91c1c; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+.success {
+  background-color: #f0fdf4;
+  color: #15803d;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #bbf7d0;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }

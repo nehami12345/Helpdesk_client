@@ -31,6 +31,7 @@ const AdminPanel: FunctionComponent<AdminPanelProps> = () => {
     const [newUserPassword, setNewUserPassword] = useState("");
     const [newUserRole, setNewUserRole] = useState("customer");
     const [creatingUser, setCreatingUser] = useState(false);
+    const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
     if (!user) return <div>Not authenticated</div>;
     if (user.role !== 'admin') return <div>Only admins can access this page</div>;
@@ -90,17 +91,20 @@ const AdminPanel: FunctionComponent<AdminPanelProps> = () => {
         if (!newUserName.trim() || !newUserEmail.trim() || !newUserPassword.trim()) return;
         try {
             setCreatingUser(true);
-            const newUser = await createUser({
+            await createUser({
                 name: newUserName,
                 email: newUserEmail,
                 password: newUserPassword,
                 role: newUserRole
             });
-            setUsers([...users, newUser]);
+            const updatedUsers = await getUsers();
+            setUsers(updatedUsers);
             setNewUserName("");
             setNewUserEmail("");
             setNewUserPassword("");
             setNewUserRole("customer");
+            setSuccessMessage(`User ${newUserName} created successfully!`);
+            setTimeout(() => setSuccessMessage(null), 3000);
         } catch (err: any) {
             setError(err.response?.data?.message || 'Failed to create user');
         } finally {
@@ -182,6 +186,7 @@ const AdminPanel: FunctionComponent<AdminPanelProps> = () => {
 
             <div className="admin-section">
                 <h2>Users Management</h2>
+                {successMessage && <div className="success">{successMessage}</div>}
                 <form onSubmit={handleCreateUser} className="admin-form">
                     <input
                         type="text"
